@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { v3 } from '@/lib/math3d';
 import {
   DEFAULT_VEHICLE,
@@ -106,6 +106,8 @@ export default function SuspensionGeoApp() {
   const singleResult = useMemo(() => {
     return solveByWheelTravelMm(hardpoints, targetTravelMm, rackStrokeY, vehicle);
   }, [hardpoints, targetTravelMm, rackStrokeY, vehicle]);
+
+  const activeTravelZ = singleResult ? singleResult.travelZ : 0;
 
   const dualResult = useMemo(() => {
     return solveDualWheelRoll(hardpoints, rollDeg, heaveMm, rackStrokeY, vehicle);
