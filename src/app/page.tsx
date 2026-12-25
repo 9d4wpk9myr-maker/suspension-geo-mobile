@@ -107,7 +107,7 @@ export default function SuspensionGeoApp() {
     return solveByWheelTravelMm(hardpoints, targetTravelMm, rackStrokeY, vehicle);
   }, [hardpoints, targetTravelMm, rackStrokeY, vehicle]);
 
-  const activeTravelZ = singleResult ? singleResult.travelZ : 0;
+  const activeTravelZ = singleResult ? singleResult.wheelTravelZ : 0;
 
   const dualResult = useMemo(() => {
     return solveDualWheelRoll(hardpoints, rollDeg, heaveMm, rackStrokeY, vehicle);
