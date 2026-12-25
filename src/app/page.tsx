@@ -116,9 +116,9 @@ export default function SuspensionGeoApp() {
       : 0;
 
   return (
-    <div className="flex flex-col md:flex-row h-screen w-screen bg-zinc-950 text-zinc-100 overflow-hidden font-sans">
+    <div className="flex flex-col md:flex-row h-[100dvh] w-screen bg-zinc-950 text-zinc-100 overflow-hidden font-sans pb-14 md:pb-0">
       {/* モバイルでタブ切り替え、PCではサイドバー常時表示 */}
-      <div className={`flex-shrink-0 bg-zinc-900/90 border-r border-zinc-800 ${mobileTab === 'sidebar' ? 'flex flex-col flex-1 md:flex-initial' : 'hidden md:flex md:flex-col'}`}>
+      <div className={`flex-shrink-0 bg-zinc-900/90 border-r border-zinc-800 ${mobileTab === 'sidebar' ? 'flex flex-col flex-1 md:flex-initial overflow-y-auto' : 'hidden md:flex md:flex-col'}`}>
         <SidebarPanel
           mode={mode}
           setMode={setMode}
@@ -144,7 +144,7 @@ export default function SuspensionGeoApp() {
       </div>
 
       <div className={`flex-1 flex flex-col min-w-0 min-h-0 ${mobileTab === 'sidebar' ? 'hidden md:flex' : 'flex'}`}>
-        <main className={`flex-1 relative min-h-[360px] md:min-h-0 ${mobileTab === 'viewer' ? 'flex flex-col' : 'hidden md:flex md:flex-col'}`}>
+        <main className={`flex-1 relative h-[52dvh] min-h-[320px] md:h-auto md:min-h-0 ${mobileTab === 'viewer' ? 'flex flex-col' : 'hidden md:flex md:flex-col'}`}>
           <div className="absolute top-3 left-3 z-10 bg-zinc-900/80 backdrop-blur px-3 py-1.5 rounded border border-zinc-800 text-xs text-zinc-300 pointer-events-none">
             左ドラッグ: 回転 / 右ドラッグ: 平行移動 / ホイール: ズーム
           </div>
@@ -166,7 +166,7 @@ export default function SuspensionGeoApp() {
       </div>
 
       {/* スマホ用下部タブバー */}
-      <nav aria-label="モバイルナビゲーション" className="md:hidden flex h-14 bg-zinc-900 border-t border-zinc-800 flex-shrink-0 z-50">
+      <nav aria-label="モバイルナビゲーション" className="md:hidden flex fixed bottom-0 left-0 right-0 h-14 bg-zinc-900 border-t border-zinc-800 flex-shrink-0 z-50">
         <button
           onClick={() => setMobileTab('viewer')}
           className={`flex-1 flex flex-col items-center justify-center text-xs font-medium transition ${
