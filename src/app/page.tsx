@@ -145,7 +145,7 @@ export default function SuspensionGeoApp() {
 
       <div className={`flex-1 flex flex-col min-w-0 min-h-0 ${mobileTab === 'sidebar' ? 'hidden md:flex' : 'flex'}`}>
         <main className={`flex-1 relative h-[52dvh] min-h-[320px] md:h-auto md:min-h-0 ${mobileTab === 'viewer' ? 'flex flex-col' : 'hidden md:flex md:flex-col'}`}>
-          <div className="absolute top-3 left-3 z-10 bg-zinc-900/80 backdrop-blur px-3 py-1.5 rounded border border-zinc-800 text-xs text-zinc-300 pointer-events-none">
+          <div className="absolute top-3 left-3 z-10 hidden md:block bg-zinc-900/80 backdrop-blur px-3 py-1.5 rounded border border-zinc-800 text-xs text-zinc-300 pointer-events-none">
             左ドラッグ: 回転 / 右ドラッグ: 平行移動 / ホイール: ズーム
           </div>
           <SuspensionViewer

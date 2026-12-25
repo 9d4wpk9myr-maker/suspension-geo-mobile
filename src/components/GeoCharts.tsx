@@ -108,8 +108,8 @@ export default function GeoCharts({
   const groundCambers = sweepData.map((d) => d.camberDeg + rollDeg);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-2 h-auto md:h-52 bg-zinc-900/95 border-t border-zinc-800 p-2">
-      <div className="h-64 md:h-full">
+    <div className="grid grid-cols-1 md:grid-cols-4 gap-2 h-full overflow-y-auto md:overflow-y-visible md:h-52 bg-zinc-900/95 border-t border-zinc-800 p-2 pb-20 md:pb-2">
+      <div className="h-64 min-h-[250px] md:h-full">
         <ChartBox
           title="左輪 キャンバー (deg)"
           xData={travels}
@@ -135,7 +135,7 @@ export default function GeoCharts({
           }
         />
       </div>
-      <div className="h-64 md:h-full">
+      <div className="h-64 min-h-[250px] md:h-full">
         <ChartBox
           title="左輪 バンプステア (deg)"
           xData={travels}
@@ -144,7 +144,7 @@ export default function GeoCharts({
           currentX={currentTravelZ}
         />
       </div>
-      <div className="h-64 md:h-full">
+      <div className="h-64 min-h-[250px] md:h-full">
         <ChartBox
           title="左輪 ロールセンター Z (mm)"
           xData={travels}
@@ -153,7 +153,7 @@ export default function GeoCharts({
           currentX={currentTravelZ}
         />
       </div>
-      <div className="h-64 md:h-full">
+      <div className="h-64 min-h-[250px] md:h-full">
         <ChartBox
           title="左輪 レバー比 MR"
           xData={travels}

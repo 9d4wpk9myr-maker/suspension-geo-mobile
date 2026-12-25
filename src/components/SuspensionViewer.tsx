@@ -195,35 +195,35 @@ export default function SuspensionViewer({
 
   return (
     <div className="relative w-full h-full">
-      {/* 右上：ワンクリック視点切替ボタン */}
-      <div className="absolute top-3 right-3 z-10 flex gap-1.5 bg-zinc-900/90 backdrop-blur p-1.5 rounded border border-zinc-800">
+      {/* 右上：ワンクリック視点切替ボタン（スマホでは上部や折り返しでガイド文字と重ならないよう配置・サイズ調整） */}
+      <div className="absolute top-2 right-2 md:top-3 md:right-3 z-10 flex flex-wrap justify-end gap-1 md:gap-1.5 bg-zinc-900/90 backdrop-blur p-1 md:p-1.5 rounded border border-zinc-800 max-w-[calc(100vw-1rem)] md:max-w-none">
         <button
           onClick={() => setPresetView('front')}
-          className="px-2.5 py-1 text-xs bg-zinc-800 hover:bg-zinc-700 rounded text-zinc-200 transition"
+          className="px-2 py-0.5 md:px-2.5 md:py-1 text-[11px] md:text-xs bg-zinc-800 hover:bg-zinc-700 rounded text-zinc-200 transition"
         >
           正面視
         </button>
         <button
           onClick={() => setPresetView('rear')}
-          className="px-2.5 py-1 text-xs bg-zinc-800 hover:bg-zinc-700 rounded text-zinc-200 transition"
+          className="px-2 py-0.5 md:px-2.5 md:py-1 text-[11px] md:text-xs bg-zinc-800 hover:bg-zinc-700 rounded text-zinc-200 transition"
         >
           後面視
         </button>
         <button
           onClick={() => setPresetView('side')}
-          className="px-2.5 py-1 text-xs bg-zinc-800 hover:bg-zinc-700 rounded text-zinc-200 transition"
+          className="px-2 py-0.5 md:px-2.5 md:py-1 text-[11px] md:text-xs bg-zinc-800 hover:bg-zinc-700 rounded text-zinc-200 transition"
         >
           側面視
         </button>
         <button
           onClick={() => setPresetView('top')}
-          className="px-2.5 py-1 text-xs bg-zinc-800 hover:bg-zinc-700 rounded text-zinc-200 transition"
+          className="px-2 py-0.5 md:px-2.5 md:py-1 text-[11px] md:text-xs bg-zinc-800 hover:bg-zinc-700 rounded text-zinc-200 transition"
         >
           上面視
         </button>
         <button
           onClick={() => setPresetView('iso')}
-          className="px-2.5 py-1 text-xs bg-emerald-900/80 hover:bg-emerald-800 rounded text-emerald-200 transition"
+          className="px-2 py-0.5 md:px-2.5 md:py-1 text-[11px] md:text-xs bg-emerald-900/80 hover:bg-emerald-800 rounded text-emerald-200 transition"
         >
           斜め3D
         </button>
