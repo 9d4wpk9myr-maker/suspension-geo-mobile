@@ -151,20 +151,22 @@ export default function SuspensionViewer({
 }) {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
 
-  // 初期表示もモデル全体が余裕をもって収まるズーム倍率に設定
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const fitZoom = mode === 'dual' ? (isMobile ? 15 : 28) : (isMobile ? 24 : 42);
   const camPos = mode === 'dual' ? t3(0, 8, 30) : t3(18, 9, 18);
   const targetPos = mode === 'dual' ? t3(0, 2.5, 0) : t3(3.8, 2.8, 0);
-  const camZoom = mode === 'dual' ? 28 : 42;
+  const camZoom = fitZoom;
 
   const setPresetView = (view: 'front' | 'rear' | 'side' | 'top' | 'iso') => {
     const ctrl = controlsRef.current;
     if (!ctrl) return;
     const cx = mode === 'dual' ? 0 : 3.8;
-    const fitZoom = mode === 'dual' ? 28 : 42;
+    const currentIsMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    const currentFitZoom = mode === 'dual' ? (currentIsMobile ? 15 : 28) : (currentIsMobile ? 24 : 42);
 
     ctrl.target.set(cx, 2.5, 0);
     ctrl.object.up.set(0, 1, 0);
-    ctrl.object.zoom = fitZoom;
+    ctrl.object.zoom = currentFitZoom;
 
     if (view === 'front') {
       ctrl.object.position.set(cx, 2.5, 35);

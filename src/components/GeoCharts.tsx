@@ -50,7 +50,7 @@ function ChartBox({
   }
 
   return (
-    <div className="relative bg-zinc-950 rounded border border-zinc-800 overflow-hidden">
+    <div className="relative bg-zinc-950 rounded border border-zinc-800 overflow-hidden h-[240px] min-h-[240px]">
       {headerAction && (
         <div className="absolute top-1.5 right-1.5 z-10">{headerAction}</div>
       )}
@@ -61,6 +61,7 @@ function ChartBox({
           plot_bgcolor: 'rgba(24,24,27,0.8)',
           font: { color: '#a1a1aa', size: 9 },
           margin: { l: 38, r: 10, t: 28, b: 34 },
+          height: 240,
           title: { text: title, font: { size: 10, color: '#e4e4e7' }, x: 0.42 },
           xaxis: {
             title: { text: '-リバウンド ← ΔZ (mm) → +バンプ', font: { size: 8.5, color: '#a1a1aa' } },
@@ -96,10 +97,12 @@ export default function GeoCharts({
   sweepData,
   currentTravelZ,
   rollDeg = 0,
+  isMobile = false,
 }: {
   sweepData: Array<SweepPoint>;
   currentTravelZ: number;
   rollDeg?: number;
+  isMobile?: boolean;
 }) {
   const [showGroundCamber, setShowGroundCamber] = useState<boolean>(true);
 
@@ -108,8 +111,8 @@ export default function GeoCharts({
   const groundCambers = sweepData.map((d) => d.camberDeg + rollDeg);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-2 h-full overflow-y-auto md:overflow-y-visible md:h-52 bg-zinc-900/95 border-t border-zinc-800 p-2 pb-20 md:pb-2">
-      <div className="h-64 min-h-[250px] md:h-full">
+    <div className={isMobile ? "flex flex-col gap-4 p-3 pb-24 overflow-y-auto h-full bg-zinc-900/95" : "grid grid-cols-1 md:grid-cols-4 gap-2 h-full overflow-y-auto md:overflow-y-visible md:h-52 bg-zinc-900/95 border-t border-zinc-800 p-2 pb-20 md:pb-2"}>
+      <div className="h-[240px] min-h-[240px]">
         <ChartBox
           title="左輪 キャンバー (deg)"
           xData={travels}
@@ -135,7 +138,7 @@ export default function GeoCharts({
           }
         />
       </div>
-      <div className="h-64 min-h-[250px] md:h-full">
+      <div className="h-[240px] min-h-[240px]">
         <ChartBox
           title="左輪 バンプステア (deg)"
           xData={travels}
@@ -144,7 +147,7 @@ export default function GeoCharts({
           currentX={currentTravelZ}
         />
       </div>
-      <div className="h-64 min-h-[250px] md:h-full">
+      <div className="h-[240px] min-h-[240px]">
         <ChartBox
           title="左輪 ロールセンター Z (mm)"
           xData={travels}
@@ -153,7 +156,7 @@ export default function GeoCharts({
           currentX={currentTravelZ}
         />
       </div>
-      <div className="h-64 min-h-[250px] md:h-full">
+      <div className="h-[240px] min-h-[240px]">
         <ChartBox
           title="左輪 レバー比 MR"
           xData={travels}
